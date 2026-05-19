@@ -324,14 +324,18 @@ h1#kc-page-title {
   color: var(--mconf-text);
 }
 
-/* ---- Separator between social and form ------------------------ */
+/* ---- Separator between social and form ------------------------
+ * Only on the login page, where #kc-social-providers exists above
+ * the form. Other flows (reset, error, info pages) don't show this. */
 .pf-v5-c-login__main-body {
   position: relative;
+}
+.pf-v5-c-login__main:has(#kc-social-providers) .pf-v5-c-login__main-body {
   padding-top: 20px !important;
   margin-top: 18px;
   border-top: 1px solid var(--mconf-card-border);
 }
-.pf-v5-c-login__main-body::before {
+.pf-v5-c-login__main:has(#kc-social-providers) .pf-v5-c-login__main-body::before {
   content: 'Acesso para visitantes';
   display: block;
   text-align: center;
@@ -558,6 +562,50 @@ input[type="checkbox"]:focus-visible {
   transform: scale(0.99);
 }
 
+/* ---- Secondary / link buttons (e.g. "« Voltar ao Login") -----
+ * Render as subtle text link, not a competing block button. */
+.pf-v5-c-button.pf-m-secondary,
+.pf-v5-c-button.pf-m-link,
+.pf-v5-c-button.pf-m-tertiary {
+  background: transparent !important;
+  border: none !important;
+  color: var(--mconf-text-muted) !important;
+  font-family: var(--mconf-font) !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  height: auto !important;
+  padding: 8px 4px !important;
+  margin-top: 6px !important;
+  width: auto !important;
+  display: inline-block !important;
+}
+.pf-v5-c-button.pf-m-secondary:hover,
+.pf-v5-c-button.pf-m-link:hover,
+.pf-v5-c-button.pf-m-tertiary:hover {
+  color: var(--mconf-text) !important;
+  background: transparent !important;
+  text-decoration: underline !important;
+}
+.pf-v5-c-button.pf-m-secondary::after,
+.pf-v5-c-button.pf-m-secondary::before,
+.pf-v5-c-button.pf-m-link::after,
+.pf-v5-c-button.pf-m-link::before,
+.pf-v5-c-button.pf-m-tertiary::after,
+.pf-v5-c-button.pf-m-tertiary::before {
+  display: none !important;
+}
+
+/* Centre the row that holds secondary "back" links so they look like
+ * footer links rather than left-aligned block elements. */
+#kc-form-buttons,
+.kc-form-buttons,
+#kc-form-options + #kc-form-buttons,
+.pf-v5-c-form__group:has(.pf-v5-c-button.pf-m-secondary) {
+  text-align: center;
+}
+
 /* ---- Forgot password / generic links inside body -------------- */
 .pf-v5-c-login__main-body a,
 .pf-v5-c-form__group a {
@@ -568,6 +616,34 @@ input[type="checkbox"]:focus-visible {
 .pf-v5-c-login__main-body a:hover {
   color: var(--mconf-input-focus) !important;
   text-decoration: underline;
+}
+
+/* ---- Info text / helper messages on non-login pages ------------
+ * Reset-password instructions, error page bodies, "info" sections,
+ * etc. Centered, muted, slightly smaller than form labels. */
+#kc-info,
+#kc-info-wrapper,
+#kc-info-message,
+.instruction,
+.pf-v5-c-login__main-body > p,
+.pf-v5-c-login__main-body > div:not(form):not(#kc-form) {
+  color: var(--mconf-text-muted) !important;
+  font-family: var(--mconf-font) !important;
+  font-size: 13px !important;
+  line-height: 1.5;
+  text-align: center;
+  background: transparent !important;
+}
+#kc-info,
+#kc-info-wrapper {
+  margin-top: 14px;
+}
+
+/* The Keycloak error/info pages render the body message as plain text
+ * directly inside __main-body. Make sure that single paragraph is
+ * centered and readable, not left-aligned tiny text. */
+.pf-v5-c-login__main-body {
+  color: var(--mconf-text) !important;
 }
 
 /* ---- Alerts --------------------------------------------------- */
