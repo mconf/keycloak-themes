@@ -1,7 +1,8 @@
 /* Mconf Keycloak login theme — v0.3
  *
  * Parent: keycloak.v2 (PatternFly v5, dark variant).
- * Palette and typography from /mnt/encrypted_sda3/dev/mconf/mconf-site (teaser).
+ * Palette and typography derived from the mconf-site teaser
+ * (navy #0a2b60, accent orange #ff6a3b, Nunito Sans).
  */
 
 @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,700&display=swap');
@@ -184,6 +185,9 @@ html.login-pf::before {
   background-size: contain;
 }
 
+/* TODO(parameterize): realm display name is hardcoded for now.
+ * To make this theme reusable across realms, override template.ftl
+ * and replace the ::after content with `${realm.displayNameHtml}`. */
 .pf-v5-c-brand::after {
   content: 'Mconf + Parceiros';
   font-size: 14px;

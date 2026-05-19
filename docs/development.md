@@ -31,8 +31,8 @@ Mount additional themes the same way: `-v "$(pwd)/themes/<other>:/opt/keycloak/t
 
 1. Open <http://localhost:8080>.
 2. Sign in to the admin console (`admin`/`admin`).
-3. Create a realm (e.g. `mconf-parceiros`) or pick an existing test realm.
-4. **Realm Settings → Themes → Login theme** = `mconf`.
+3. Create a test realm (or import one — see *Mirroring a production realm* below).
+4. **Realm Settings → Themes → Login theme** = `mconf` (or whichever theme you're iterating on).
 5. Save.
 
 ## Test the login screen
@@ -51,6 +51,6 @@ Edit `themes/mconf/login/resources/css/login.css`, hard-reload the browser (Ctrl
 
 If you edit `theme.properties` or messages, restart the container (those are read at startup).
 
-## Mirroring the production realm
+## Mirroring a production realm
 
-To test against a realm that mirrors production, import an existing realm JSON via **Create realm → Upload a JSON file** in the admin console. For Mconf, the `mconf-parceiros` realm definition lives at `~/dev/workbench/mconf-parceiros-realm.json` (local workbench, not committed).
+To test against a realm that mirrors production, export the live realm from the production Keycloak (Realm Settings → Action → Partial export, include clients/groups/roles) and import the resulting JSON via **Create realm → Upload a JSON file** in the local admin console. Secrets and identity-provider credentials are masked in the export — fill them with throwaway values for local testing.
