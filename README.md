@@ -6,13 +6,13 @@ Current themes:
 
 | Theme | Inherits from | Used by |
 | --- | --- | --- |
-| `mconf` | `keycloak.v2` | Default Mconf-branded theme — drop-in for any Mconf realm |
+| `mconf-internal` | `keycloak.v2` | Default Mconf-branded login theme for internal realms (Mconf staff + invited partners). |
 
 ## Repository layout
 
 ```
 themes/
-  mconf/
+  mconf-internal/
     login/
       theme.properties
       resources/
@@ -36,11 +36,11 @@ docker run --rm -p 8080:8080 \
   -e KC_SPI_THEME_CACHE_THEMES=false \
   -e KC_SPI_THEME_CACHE_TEMPLATES=false \
   -e KC_SPI_THEME_STATIC_MAX_AGE=-1 \
-  -v "$(pwd)/themes/mconf:/opt/keycloak/themes/mconf" \
+  -v "$(pwd)/themes/mconf-internal:/opt/keycloak/themes/mconf-internal" \
   quay.io/keycloak/keycloak:26.1.4 start-dev
 ```
 
-Then open <http://localhost:8080>, log in to the admin console, create or pick a realm, set **Realm Settings → Themes → Login theme = mconf**, and reload the login page.
+Then open <http://localhost:8080>, log in to the admin console, create or pick a realm, set **Realm Settings → Themes → Login theme = mconf-internal**, and reload the login page.
 
 ## Deploy to the cluster
 

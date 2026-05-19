@@ -32,8 +32,8 @@ spec:
           # ... existing config ...
           volumeMounts:
             - name: themes
-              mountPath: /opt/keycloak/themes/mconf
-              subPath: mconf
+              mountPath: /opt/keycloak/themes/mconf-internal
+              subPath: mconf-internal
             # Add more subPath mounts here when new themes are added,
             # e.g. /opt/keycloak/themes/elos with subPath: elos
       volumes:

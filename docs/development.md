@@ -19,7 +19,7 @@ docker run --rm -p 8080:8080 \
   -e KC_SPI_THEME_CACHE_THEMES=false \
   -e KC_SPI_THEME_CACHE_TEMPLATES=false \
   -e KC_SPI_THEME_STATIC_MAX_AGE=-1 \
-  -v "$(pwd)/themes/mconf:/opt/keycloak/themes/mconf" \
+  -v "$(pwd)/themes/mconf-internal:/opt/keycloak/themes/mconf-internal" \
   quay.io/keycloak/keycloak:26.1.4 start-dev
 ```
 
@@ -32,7 +32,7 @@ Mount additional themes the same way: `-v "$(pwd)/themes/<other>:/opt/keycloak/t
 1. Open <http://localhost:8080>.
 2. Sign in to the admin console (`admin`/`admin`).
 3. Create a test realm (or import one — see *Mirroring a production realm* below).
-4. **Realm Settings → Themes → Login theme** = `mconf` (or whichever theme you're iterating on).
+4. **Realm Settings → Themes → Login theme** = `mconf-internal` (or whichever theme you're iterating on).
 5. Save.
 
 ## Test the login screen
@@ -47,7 +47,7 @@ When not authenticated, this redirects to the login page using your selected the
 
 ## Iterate
 
-Edit `themes/mconf/login/resources/css/login.css`, hard-reload the browser (Ctrl+Shift+R), repeat. No need to restart the container.
+Edit `themes/mconf-internal/login/resources/css/login.css`, hard-reload the browser (Ctrl+Shift+R), repeat. No need to restart the container.
 
 If you edit `theme.properties` or messages, restart the container (those are read at startup).
 
