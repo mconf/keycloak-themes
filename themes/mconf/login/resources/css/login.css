@@ -1,0 +1,598 @@
+/* Mconf Keycloak login theme — v0.3
+ *
+ * Parent: keycloak.v2 (PatternFly v5, dark variant).
+ * Palette and typography from /mnt/encrypted_sda3/dev/mconf/mconf-site (teaser).
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,700&display=swap');
+
+:root {
+  --mconf-bg:                #0a2b60;
+  --mconf-bg-deep:           #050f2e;
+  --mconf-accent:            #ff6a3b;
+  --mconf-accent-hover:      #e85c2f;
+  --mconf-text:              #ffffff;
+  --mconf-text-muted:        #b8c2db;
+  --mconf-text-subtle:       #8a96b3;
+  --mconf-card-bg:           rgba(10, 26, 58, 0.65);
+  --mconf-card-border:       rgba(255, 255, 255, 0.10);
+  --mconf-input-bg:          rgba(255, 255, 255, 0.05);
+  --mconf-input-border:      rgba(255, 255, 255, 0.22);
+  --mconf-input-border-hov:  rgba(255, 255, 255, 0.38);
+  --mconf-input-focus:       #d8e9f0;
+  --mconf-google-bg:         #ffffff;
+  --mconf-google-bg-hov:     #f3f6fb;
+  --mconf-google-text:       #1f2a44;
+  --mconf-radius:            14px;
+  --mconf-radius-input:      8px;
+  --mconf-font:              'Nunito Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* ---- Override PF v5 dark theme variables ----------------------- */
+html.pf-v5-theme-dark,
+html.login-pf {
+  --pf-v5-global--BackgroundColor--100: transparent;
+  --pf-v5-global--BackgroundColor--200: transparent;
+  --pf-v5-global--BackgroundColor--dark-100: transparent;
+  --pf-v5-global--FontFamily--text: var(--mconf-font);
+  --pf-v5-global--FontFamily--heading: var(--mconf-font);
+  --pf-v5-global--primary-color--100: var(--mconf-accent);
+  --pf-v5-global--link--Color: var(--mconf-input-focus);
+  --pf-v5-global--link--Color--hover: var(--mconf-text);
+}
+
+/* ---- Page background ------------------------------------------- */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--mconf-font);
+  color: var(--mconf-text);
+  background: var(--mconf-bg) !important;
+  background-attachment: fixed !important;
+  overflow: hidden;
+}
+
+/* Animated gradient blobs inspired by mconf.com/teaser. We use two
+ * pseudo-element layers (each carrying 3-4 huge radial gradients that
+ * slowly translate around) instead of injecting 8 separate DOM blobs.
+ * Less dynamic than the teaser but cheap and template-free.
+ */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: -40%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+body::before {
+  background:
+    radial-gradient(ellipse 60vw 55vw at 20% 75%, rgba(55, 115, 152, 1.0) 0%, transparent 55%),
+    radial-gradient(ellipse 55vw 50vw at 30% 20%, rgba(255, 106, 57, 0.90) 0%, transparent 55%),
+    radial-gradient(ellipse 45vw 45vw at 70% 85%, rgba(216, 233, 240, 0.55) 0%, transparent 60%);
+  animation: mconf-blobs-1 18s ease-in-out infinite;
+}
+
+body::after {
+  background:
+    radial-gradient(ellipse 58vw 55vw at 78% 70%, rgba(255, 106, 57, 0.85) 0%, transparent 55%),
+    radial-gradient(ellipse 50vw 50vw at 85% 22%, rgba(55, 115, 152, 0.95) 0%, transparent 55%),
+    radial-gradient(ellipse 42vw 42vw at 28% 55%, rgba(216, 233, 240, 0.50) 0%, transparent 60%);
+  animation: mconf-blobs-2 22s ease-in-out infinite;
+}
+
+@keyframes mconf-blobs-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%      { transform: translate(15vw, -10vh) scale(1.15); }
+  50%      { transform: translate(-8vw, 12vh) scale(0.92); }
+  75%      { transform: translate(10vw, 8vh) scale(1.05); }
+}
+@keyframes mconf-blobs-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%      { transform: translate(-14vw, 8vh) scale(0.92); }
+  50%      { transform: translate(12vw, -10vh) scale(1.12); }
+  75%      { transform: translate(-6vw, -8vh) scale(1.02); }
+}
+
+/* Dark overlay above blobs to keep card legible */
+html.login-pf::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 11, 45, 0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- Outer container ------------------------------------------- */
+.pf-v5-c-login,
+.pf-v5-c-login__container {
+  background: transparent !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Force vertical stack (keycloak.v2 uses a 2-column grid on wide
+ * viewports — header column lands beside the card and the brand
+ * floats out to the right). */
+.pf-v5-c-login {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+.pf-v5-c-login__container {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: 440px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  grid-template-columns: none !important;
+}
+
+/* Header (logo) sits absolutely above the card so the card alone is
+ * vertically centered by the outer flex; logo floats above it. */
+.pf-v5-c-login__header {
+  position: absolute !important;
+  bottom: calc(100% + 20px);
+  left: 0;
+  right: 0;
+  margin: 0 !important;
+}
+
+/* ---- Header / brand ------------------------------------------- */
+.pf-v5-c-login__header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 0;
+}
+
+.pf-v5-c-brand,
+.pf-v5-c-brand img,
+.pf-v5-c-login__header > * {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.pf-v5-c-brand {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+.pf-v5-c-brand::before {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 56px;
+  background-image: url('../img/logo.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.pf-v5-c-brand::after {
+  content: 'Mconf + Parceiros';
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mconf-text-muted);
+  font-family: var(--mconf-font);
+  letter-spacing: 0.02em;
+}
+
+.pf-v5-c-brand img {
+  display: none !important;
+}
+
+/* ---- Main card -- reorder via flex (social on top, form below) -- */
+.pf-v5-c-login__main {
+  background: var(--mconf-card-bg) !important;
+  border: 1px solid var(--mconf-card-border) !important;
+  border-radius: var(--mconf-radius) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 12px 48px rgba(0, 0, 0, 0.45) !important;
+  color: var(--mconf-text);
+  overflow: hidden;
+  display: flex !important;
+  flex-direction: column;
+  padding: 24px 28px 28px !important;
+  gap: 0;
+  width: 100% !important;
+  max-width: 440px;
+}
+
+.pf-v5-c-login__main-header { order: 0; padding: 8px 0 4px !important; background: transparent !important; display: block !important; text-align: center; }
+.pf-v5-c-login__main-footer { order: 1; padding: 8px 0 0 !important; background: transparent !important; }
+.pf-v5-c-login__main-body   { order: 2; padding: 0 !important; background: transparent !important; }
+
+/* Locale switcher (rendered inside header) — hide for now: realm forced pt-BR */
+.pf-v5-c-login__main-header-utilities { display: none !important; }
+
+/* ---- Section labels ("Acesse sua conta" + "acesso para visitantes")
+ * Unified style — intermediate weight/size, no caps. */
+.pf-v5-c-title,
+h1#kc-page-title {
+  color: var(--mconf-text-muted) !important;
+  font-family: var(--mconf-font) !important;
+  font-weight: 600 !important;
+  text-align: center;
+  font-size: 15px !important;
+  letter-spacing: 0.01em;
+  text-transform: none !important;
+  margin: 0 0 4px !important;
+}
+
+/* ---- "ou entre com email e senha" label above social block --- */
+.pf-v5-c-login__main-footer-band {
+  padding: 4px 0 12px !important;
+  text-align: center;
+  background: transparent !important;
+}
+.pf-v5-c-login__main-footer-band-item {
+  color: var(--mconf-text-subtle) !important;
+  font-family: var(--mconf-font) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0;
+}
+/* Hide for new layout (social comes first, label below the Google button is awkward) */
+.pf-v5-c-login__main-footer .pf-v5-c-login__main-footer-band {
+  display: none !important;
+}
+
+/* ---- Social providers ----------------------------------------- */
+#kc-social-providers ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#kc-social-providers li a {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--mconf-accent) !important;
+  border: none !important;
+  border-radius: var(--mconf-radius-input) !important;
+  color: var(--mconf-text) !important;
+  font-family: var(--mconf-font) !important;
+  font-weight: 700 !important;
+  padding: 14px 16px !important;
+  height: 50px !important;
+  text-decoration: none;
+  width: 100%;
+  transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.2s ease;
+  box-shadow:
+    0 6px 22px rgba(255, 106, 57, 0.40),
+    0 2px 4px rgba(0, 0, 0, 0.20),
+    0 1px 0 rgba(255, 255, 255, 0.20) inset;
+}
+#kc-social-providers li a:hover {
+  background: var(--mconf-accent-hover) !important;
+  box-shadow:
+    0 8px 28px rgba(255, 106, 57, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.20) inset;
+}
+#kc-social-providers li a:active {
+  transform: scale(0.995);
+}
+
+/* Icon + name layout (from social-providers.ftl override) */
+.mconf-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.mconf-social-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--mconf-text);
+}
+.mconf-social-name {
+  font-family: var(--mconf-font);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--mconf-text);
+}
+
+/* ---- Separator between social and form ------------------------ */
+.pf-v5-c-login__main-body {
+  position: relative;
+  padding-top: 20px !important;
+  margin-top: 18px;
+  border-top: 1px solid var(--mconf-card-border);
+}
+.pf-v5-c-login__main-body::before {
+  content: 'Acesso para visitantes';
+  display: block;
+  text-align: center;
+  color: var(--mconf-text-muted);
+  font-family: var(--mconf-font);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  margin: 0 0 14px;
+}
+
+/* ---- Form ----------------------------------------------------- */
+.pf-v5-c-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pf-v5-c-form__group {
+  margin: 0 !important;
+}
+
+.pf-v5-c-form__label,
+.pf-v5-c-form__label-text {
+  color: var(--mconf-text-muted) !important;
+  font-family: var(--mconf-font) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.01em;
+  margin-bottom: 4px !important;
+}
+
+/* ---- Inputs ---------------------------------------------------
+ * PatternFly v5 wraps each <input> in a <span class="pf-v5-c-form-control">.
+ * Style only the wrapper span — strip every default from the inner <input>
+ * so we get a single clean border (no double-line, no PF underline).
+ */
+.pf-v5-c-form-control {
+  background: var(--mconf-input-bg) !important;
+  border: 1px solid var(--mconf-input-border) !important;
+  border-radius: var(--mconf-radius-input) !important;
+  height: 42px !important;
+  padding: 0 12px !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  /* Neutralise PF v5 form-control variables that draw the bottom line */
+  --pf-v5-c-form-control--BorderBottomColor: transparent !important;
+  --pf-v5-c-form-control--focus--BorderBottomColor: transparent !important;
+  --pf-v5-c-form-control--BorderColor: transparent !important;
+  --pf-v5-c-form-control--after--BorderBottomWidth: 0 !important;
+  display: flex;
+  align-items: center;
+}
+
+.pf-v5-c-form-control::after,
+.pf-v5-c-form-control::before {
+  display: none !important;
+}
+
+.pf-v5-c-form-control > input,
+.pf-v5-c-form-control input {
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: var(--mconf-text) !important;
+  font-family: var(--mconf-font) !important;
+  font-size: 15px !important;
+  height: 100% !important;
+  width: 100%;
+  padding: 0 !important;
+}
+
+.pf-v5-c-form-control:hover {
+  border-color: var(--mconf-input-border-hov) !important;
+}
+
+.pf-v5-c-form-control:focus-within {
+  border-color: var(--mconf-input-focus) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 0 0 3px rgba(216, 233, 240, 0.18) !important;
+}
+
+.pf-v5-c-form-control input::placeholder {
+  color: rgba(255, 255, 255, 0.30) !important;
+}
+
+/* ---- Input group (password + show button) ---------------------
+ * One unified border on the GROUP itself; children are borderless and
+ * transparent. Avoids inner divider, height drift and border colour
+ * mismatch between input wrap and reveal button.
+ */
+.pf-v5-c-input-group {
+  display: flex;
+  background: var(--mconf-input-bg) !important;
+  border: 1px solid var(--mconf-input-border) !important;
+  border-radius: var(--mconf-radius-input) !important;
+  height: 42px !important;
+  overflow: hidden;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.pf-v5-c-input-group:hover {
+  border-color: var(--mconf-input-border-hov) !important;
+}
+.pf-v5-c-input-group:focus-within {
+  border-color: var(--mconf-input-focus) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 0 0 3px rgba(216, 233, 240, 0.20) !important;
+}
+
+.pf-v5-c-input-group .pf-v5-c-form-control {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  height: 100% !important;
+  box-shadow: none !important;
+}
+.pf-v5-c-input-group .pf-v5-c-form-control:focus-within {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: var(--mconf-text-muted) !important;
+  height: 100% !important;
+  width: 42px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none !important;
+}
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+/* PF v5 control buttons paint an underline indicator via ::after; remove it */
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control::after,
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control::before {
+  display: none !important;
+}
+
+/* ---- Checkbox (Remember me) ----------------------------------- */
+.pf-v5-c-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pf-v5-c-check__label,
+.pf-v5-c-check label {
+  color: var(--mconf-text-muted) !important;
+  font-family: var(--mconf-font) !important;
+  font-size: 14px !important;
+}
+
+.pf-v5-c-check__input,
+.pf-v5-c-check input[type="checkbox"],
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px !important;
+  height: 16px !important;
+  background: var(--mconf-input-bg) !important;
+  border: 1px solid var(--mconf-input-border) !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+.pf-v5-c-check__input:hover,
+input[type="checkbox"]:hover {
+  border-color: var(--mconf-input-border-hov) !important;
+}
+.pf-v5-c-check__input:checked,
+input[type="checkbox"]:checked {
+  background: var(--mconf-accent) !important;
+  border-color: var(--mconf-accent) !important;
+}
+.pf-v5-c-check__input:checked::after,
+input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.pf-v5-c-check__input:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--mconf-input-focus);
+  outline-offset: 1px;
+}
+
+/* ---- Secondary button (Entrar with email/senha) ---------------
+ * White surface, dark text. De-emphasized vs. the Google accent above.
+ */
+.pf-v5-c-button.pf-m-primary,
+#kc-login {
+  background-color: var(--mconf-google-bg) !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+  color: var(--mconf-google-text) !important;
+  font-family: var(--mconf-font) !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  border-radius: var(--mconf-radius-input) !important;
+  padding: 10px 20px !important;
+  height: 42px !important;
+  letter-spacing: 0.01em;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255, 255, 255, 0.30) inset;
+}
+.pf-v5-c-button.pf-m-primary:hover,
+#kc-login:hover {
+  background-color: var(--mconf-google-bg-hov) !important;
+}
+.pf-v5-c-button.pf-m-primary:active {
+  transform: scale(0.99);
+}
+
+/* ---- Forgot password / generic links inside body -------------- */
+.pf-v5-c-login__main-body a,
+.pf-v5-c-form__group a {
+  color: var(--mconf-text-muted) !important;
+  text-decoration: none;
+  font-size: 13px;
+}
+.pf-v5-c-login__main-body a:hover {
+  color: var(--mconf-input-focus) !important;
+  text-decoration: underline;
+}
+
+/* ---- Alerts --------------------------------------------------- */
+.pf-v5-c-alert.pf-m-danger {
+  background: rgba(255, 106, 57, 0.14) !important;
+  border: 1px solid var(--mconf-accent) !important;
+  color: var(--mconf-text) !important;
+  border-radius: var(--mconf-radius-input);
+}
+.pf-v5-c-alert.pf-m-success {
+  background: rgba(55, 115, 152, 0.20) !important;
+  border: 1px solid #377398 !important;
+  color: var(--mconf-text) !important;
+}
+
+/* ---- Misc ----------------------------------------------------- */
+.login-pf-brand {
+  display: none !important;
+}
+
+/* Locale switcher (top right corner) — keep neutral */
+#kc-locale {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+}
+#kc-locale a {
+  color: var(--mconf-text-muted) !important;
+  font-size: 13px;
+}
