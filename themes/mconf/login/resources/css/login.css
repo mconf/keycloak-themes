@@ -162,6 +162,13 @@ html.login-pf::before {
   box-shadow: none !important;
 }
 
+/* Brand area: logo above, realm display name below.
+ *
+ * The text content of `.pf-v5-c-brand` is filled by keycloak.v2's
+ * template.ftl from the `loginTitleHtml` message, which we set to `{0}`
+ * (the realm displayNameHtml) — so this renders the realm name without
+ * a per-realm template override.
+ */
 .pf-v5-c-brand {
   display: flex !important;
   flex-direction: column;
@@ -170,8 +177,12 @@ html.login-pf::before {
   width: auto !important;
   height: auto !important;
   margin: 0 auto !important;
-  font-size: 0 !important;
-  color: transparent !important;
+  font-family: var(--mconf-font) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--mconf-text-muted) !important;
+  letter-spacing: 0.02em;
+  text-align: center;
 }
 
 .pf-v5-c-brand::before {
@@ -183,18 +194,6 @@ html.login-pf::before {
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-}
-
-/* TODO(parameterize): realm display name is hardcoded for now.
- * To make this theme reusable across realms, override template.ftl
- * and replace the ::after content with `${realm.displayNameHtml}`. */
-.pf-v5-c-brand::after {
-  content: 'Mconf + Parceiros';
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--mconf-text-muted);
-  font-family: var(--mconf-font);
-  letter-spacing: 0.02em;
 }
 
 .pf-v5-c-brand img {
